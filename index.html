@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X și 0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>X și 0</h1>
+      <p class="subtitle">Joc clasic de strategie</p>
+    </header>
+
+    <section class="controls" aria-label="Setări joc">
+      <div class="mode-switch" role="group" aria-label="Mod de joc">
+        <button type="button" class="btn-toggle active" data-mode="pvp" id="mode-pvp">2 Jucători</button>
+        <button type="button" class="btn-toggle" data-mode="ai" id="mode-ai">Vs Calculator</button>
+      </div>
+
+      <div class="difficulty-wrap hidden" id="difficulty-wrap">
+        <label for="difficulty">Dificultate:</label>
+        <select id="difficulty" aria-label="Dificultate calculator">
+          <option value="easy">Ușor</option>
+          <option value="medium">Mediu</option>
+          <option value="hard" selected>Imbatabil</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scor">
+      <div class="score-card score-x">
+        <span class="score-label" id="label-x">Jucător X</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Egalități</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score-card score-o">
+        <span class="score-label" id="label-o">Jucător 0</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+      Rândul lui <span class="mark-x">X</span>
+    </div>
+
+    <section class="board" id="board" role="grid" aria-label="Tabla de joc X și 0">
+      <button type="button" class="cell" data-index="0" aria-label="Celula 1, goală"></button>
+      <button type="button" class="cell" data-index="1" aria-label="Celula 2, goală"></button>
+      <button type="button" class="cell" data-index="2" aria-label="Celula 3, goală"></button>
+      <button type="button" class="cell" data-index="3" aria-label="Celula 4, goală"></button>
+      <button type="button" class="cell" data-index="4" aria-label="Celula 5, goală"></button>
+      <button type="button" class="cell" data-index="5" aria-label="Celula 6, goală"></button>
+      <button type="button" class="cell" data-index="6" aria-label="Celula 7, goală"></button>
+      <button type="button" class="cell" data-index="7" aria-label="Celula 8, goală"></button>
+      <button type="button" class="cell" data-index="8" aria-label="Celula 9, goală"></button>
+    </section>
+
+    <footer class="actions">
+      <button type="button" class="btn-primary" id="btn-restart">Rundă nouă</button>
+      <button type="button" class="btn-secondary" id="btn-reset-score">Resetează scorul</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
