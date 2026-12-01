@@ -27,6 +27,7 @@
     },
   };
 
+  const boardEl = document.getElementById('board');
   const cells = Array.from(document.querySelectorAll('.cell'));
   const statusEl = document.getElementById('status');
   const scoreXEl = document.getElementById('score-x');
@@ -163,7 +164,9 @@
   }
 
   function renderBoard(winningLine = []) {
-    const winSet = new Set(winningLine);
+    const winOrder = new Map(winningLine.map((cellIdx, order) => [cellIdx, order]));
+    boardEl.classList.toggle('has-winner', winningLine.length > 0);
+
     cells.forEach((cell, idx) => {
       const value = state.board[idx];
       cell.textContent = value ?? '';
@@ -175,8 +178,12 @@
         cell.classList.add('o');
       }
 
-      if (winSet.has(idx)) {
+      const order = winOrder.get(idx);
+      if (order !== undefined) {
         cell.classList.add('win');
+        cell.style.setProperty('--win-delay', `${order * 90}ms`);
+      } else {
+        cell.style.removeProperty('--win-delay');
       }
 
       const cellLabel = value ? `Celula ${idx + 1}, ${value}` : `Celula ${idx + 1}, goală`;
